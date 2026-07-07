@@ -1,0 +1,17 @@
+{
+  "name": "내 구독 대시보드",
+  "short_name": "구독 대시보드",
+  "description": "자동 결제 구독을 한눈에 정리하고 통계로 보는 대시보드",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#171a21",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

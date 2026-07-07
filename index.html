@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>구독 관리 대시보드</title>
+<meta name="theme-color" content="#171a21">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.theme = localStorage.getItem("dashboard_theme") || "dark";</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">💳</span>
+        <h1>내 구독 대시보드</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeBtn" class="btn btn-ghost btn-sm" title="테마 전환">🌓</button>
+        <button id="exportJsonBtn" class="btn btn-ghost btn-sm" title="데이터를 JSON 파일로 백업">⬇ 백업</button>
+        <button id="importBtn" class="btn btn-ghost btn-sm" title="백업 파일에서 복원">⬆ 복원</button>
+        <button id="exportCsvBtn" class="btn btn-ghost btn-sm" title="엑셀에서 열 수 있는 CSV로 내보내기">CSV</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button id="addBtn" class="btn btn-primary">+ 구독 추가</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">이번 달 지출</span>
+        <span class="stat-value" id="statMonthly">₩0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">연간 예상 지출</span>
+        <span class="stat-value" id="statYearly">₩0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">구독 개수</span>
+        <span class="stat-value" id="statCount">0개</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">평균 구독료</span>
+        <span class="stat-value" id="statAvg">₩0</span>
+      </div>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <h2>카테고리별 지출</h2>
+        <div id="categoryChart" class="category-chart">
+          <p class="empty-hint">구독을 추가하면 카테고리별 지출이 표시돼요.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>다가오는 결제일</h2>
+        <div id="upcomingList" class="upcoming-list">
+          <p class="empty-hint">다가오는 결제 예정이 없어요.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>인사이트</h2>
+        <div id="insightsList" class="insights-list">
+          <p class="empty-hint">구독을 추가하면 요약 인사이트가 표시돼요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>전체 구독 목록</h2>
+        <div class="list-toolbar">
+          <input type="search" id="searchInput" placeholder="이름·메모 검색">
+          <select id="filterCategory"></select>
+          <select id="sortBy">
+            <option value="monthlyDesc">월 환산 높은순</option>
+            <option value="monthlyAsc">월 환산 낮은순</option>
+            <option value="upcoming">결제일 임박순</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+      </div>
+      <div id="subList" class="sub-list">
+        <p class="empty-hint">아직 등록된 구독이 없어요. 우측 상단의 '+ 구독 추가'로 시작해보세요.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">구독 추가</h2>
+      <div id="presetSection">
+        <p class="preset-label">빠른 추가</p>
+        <div id="presetChips" class="chip-row"></div>
+      </div>
+      <form id="subForm">
+        <label>
+          서비스 이름
+          <input type="text" id="fieldName" placeholder="예: 넷플릭스" required>
+        </label>
+        <label>
+          카테고리
+          <select id="fieldCategory"></select>
+        </label>
+        <div class="form-row">
+          <label>
+            금액 (원)
+            <input type="number" id="fieldPrice" min="0" step="1" placeholder="17000" required>
+          </label>
+          <label>
+            결제 주기
+            <select id="fieldCycle">
+              <option value="monthly">매월</option>
+              <option value="yearly">매년</option>
+              <option value="weekly">매주</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          다음 결제일
+          <input type="date" id="fieldNextDate" required>
+        </label>
+        <label>
+          메모 (선택)
+          <input type="text" id="fieldNote" placeholder="예: 가족 요금제 공유">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn btn-ghost">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
